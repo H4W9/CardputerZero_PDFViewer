@@ -48,7 +48,7 @@ In the file list: F / X move, C or Enter opens, Z or Bksp goes up a folder, L / 
 Get it from the Cardputer Zero app store (share code **PDFV**), or download the .deb from [Releases](https://github.com/H4W9/CardputerZero_PDFViewer/releases) and run:
 
 ```
-sudo apt install ./czpdf_0.1.3-m5stack1_all.deb
+sudo apt install ./czpdf_0.1.4-m5stack1_all.deb
 ```
 
 It needs `python3-pil` and a PDF renderer: `python3-pymupdf` (preferred, Debian 13) or `poppler-utils`. apt pulls them in.

@@ -1,6 +1,6 @@
 {
   "package_name": "czpdf",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "app_name": "PDF Viewer",
   "bin_name": "czpdf",
   "description": "PDF viewer for the Cardputer Zero",
