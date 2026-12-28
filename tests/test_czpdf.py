@@ -384,5 +384,32 @@ class PlainTests(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class ExtHandOffTests(unittest.TestCase):
+    def test_service_socket_without_pid(self):
+        """The request carries no PID: inside a sandbox ours is not the real one."""
+        from unittest import mock
+
+        from czpdf import extdisplay
+        sent, closed = [], []
+
+        class Sock:
+            def __init__(self, *a): self.answer = [b"\0\0", b""]
+            def __enter__(self): return self
+            def __exit__(self, *a): closed.append(1)
+            def settimeout(self, t): pass
+            def connect(self, p): sent.append(p)
+            def sendall(self, b): sent.append(b)
+            def shutdown(self, how): pass
+            def recv(self, n): return self.answer.pop(0)
+
+        with mock.patch.object(extdisplay.socket, "socket", Sock), \
+                mock.patch.object(extdisplay.socket, "AF_UNIX", 1, create=True), \
+                mock.patch.object(extdisplay.os.path, "exists", return_value=True):
+            extdisplay.claim()
+            extdisplay.release()
+        self.assertEqual(sent, [extdisplay.SOCK, b"ui\0on\0", extdisplay.SOCK, b"ui\0off\0"])
+        self.assertEqual(len(closed), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
